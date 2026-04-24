@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarea: Cultura de Paz - 5° Primaria</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Librería para convertir HTML a PNG -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        orange: '#db6015',
+                        yellow: '#f7be00',
+                        darkBlue: '#244b5a',
+                        red: '#993921',
+                        lightBlue: '#f0f8ff',
+                        white: '#ffffff'
+                    },
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f0f8ff;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Estilo de hoja cuadriculada para el fondo de la tarea */
+        .cuadricula {
+            background-image: 
+                linear-gradient(rgba(36, 75, 90, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(36, 75, 90, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-color: #ffffff;
+        }
+
+        .capture-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Auto-expand textareas */
+        textarea {
+            resize: none; /* Previene que el usuario lo cambie manualmente */
+            overflow: hidden; /* Oculta la barra de desplazamiento */
+            min-height: 80px;
+        }
+
+        textarea:focus {
+            outline: 2px solid #db6015;
+            outline-offset: 2px;
+        }
+
+        /* Diseño del banner imitando el documento original */
+        .banner-shape {
+            background: #244b5a;
+            color: white;
+            border-radius: 0 0 50px 0;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body class="text-darkBlue">
+
+    <!-- CONTENEDOR PRINCIPAL: Todo lo que esté dentro de 'capture-area' saldrá en la foto -->
+    <div class="capture-container cuadricula relative" id="capture-area">
+        
+        <!-- Header / Banner -->
+        <div class="flex flex-col md:flex-row items-center mb-8 bg-white border-b-4 border-orange relative">
+            <div class="banner-shape w-full md:w-1/3 z-10">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                <span class="text-2xl font-bold">ESCOLARIS</span>
+            </div>
+            <div class="w-full md:w-2/3 p-6 text-center md:text-left z-0">
+                <h1 class="text-4xl md:text-5xl font-black text-darkBlue tracking-tight">
+                    <span class="text-orange">TAREA</span> / INVESTIGACIÓN
+                </h1>
+            </div>
+        </div>
+
+        <div class="px-8 pb-10">
+            <!-- Instrucciones -->
+            <div class="bg-yellow/20 border-l-8 border-yellow p-6 rounded-r-xl mb-8">
+                <h2 class="font-bold text-xl mb-2 text-darkBlue flex items-center gap-2">
+                    <span>📝</span> Instrucciones:
+                </h2>
+                <p class="text-lg">
+                    Lee las siguientes frases en la columna izquierda. Luego, en la columna derecha, escribe una nueva versión que exprese el mismo mensaje, pero <strong>aplicando el criterio de NO violencia</strong> (usando el respeto y el diálogo asertivo).
+                </p>
+                <div class="mt-4 flex flex-col md:flex-row gap-4 items-center">
+                    <label class="font-bold text-darkBlue">Nombre del estudiante:</label>
+                    <input type="text" class="flex-1 bg-transparent border-b-2 border-darkBlue border-dashed px-2 py-1 text-lg focus:outline-none focus:border-orange placeholder-gray-400" placeholder="Escribe tu nombre completo aquí...">
+                </div>
+            </div>
+
+            <!-- Tabla de ejercicios -->
+            <div class="border-2 border-darkBlue rounded-xl overflow-hidden bg-white">
+                <!-- Encabezados de tabla -->
+                <div class="grid grid-cols-1 md:grid-cols-2 bg-darkBlue text-white font-bold text-lg">
+                    <div class="p-4 border-b md:border-b-0 md:border-r border-white/20 flex items-center gap-2">
+                        <span>😠</span> Mensaje Original
+                    </div>
+                    <div class="p-4 flex items-center gap-2 text-yellow">
+                        <span>🕊️</span> Nuevo mensaje (NO violencia)
+                    </div>
+                </div>
+
+                <!-- Fila 1 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 border-b border-gray-200">
+                    <div class="p-6 bg-lightBlue/50 text-lg text-gray-800 flex items-center">
+                        "Eres la única que siempre, pero siempre, llega tarde."
+                    </div>
+                    <div class="p-4 bg-white">
+                        <textarea class="w-full h-full bg-gray-50 border border-gray-300 rounded-lg p-4 text-lg text-darkBlue placeholder-gray-400" placeholder="Escribe aquí tu versión pacífica..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Fila 2 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 border-b border-gray-200">
+                    <div class="p-6 bg-lightBlue/50 text-lg text-gray-800 flex items-center">
+                        "Lo que sucede es que eres muy egoísta y solamente te preocupas por ti mismo."
+                    </div>
+                    <div class="p-4 bg-white">
+                        <textarea class="w-full h-full bg-gray-50 border border-gray-300 rounded-lg p-4 text-lg text-darkBlue placeholder-gray-400" placeholder="Escribe aquí tu versión pacífica..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Fila 3 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 border-b border-gray-200">
+                    <div class="p-6 bg-lightBlue/50 text-lg text-gray-800 flex items-center">
+                        "Eso que hiciste es una tontería, pero ¿qué tienes en la cabeza?"
+                    </div>
+                    <div class="p-4 bg-white">
+                        <textarea class="w-full h-full bg-gray-50 border border-gray-300 rounded-lg p-4 text-lg text-darkBlue placeholder-gray-400" placeholder="Escribe aquí tu versión pacífica..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Fila 4 -->
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <div class="p-6 bg-lightBlue/50 text-lg text-gray-800 flex items-center">
+                        "No te quejes tanto, siempre hacemos lo que tú dices que hagamos."
+                    </div>
+                    <div class="p-4 bg-white">
+                        <textarea class="w-full h-full bg-gray-50 border border-gray-300 rounded-lg p-4 text-lg text-darkBlue placeholder-gray-400" placeholder="Escribe aquí tu versión pacífica..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón de Descarga (Se ocultará temporalmente al tomar la foto) -->
+            <div class="mt-10 flex justify-center" id="btn-container">
+                <button id="download-btn" onclick="descargarComoPNG()" class="bg-orange hover:bg-[#c25412] text-white font-bold py-4 px-8 rounded-full shadow-lg transition-transform transform active:scale-95 flex items-center gap-3 text-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Descargar Tarea Lista (PNG)
+                </button>
+            </div>
+            
+            <div id="loading-msg" class="hidden mt-6 text-center text-orange font-bold text-lg animate-pulse">
+                📸 Preparando tu imagen, por favor espera...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para que los textareas crezcan automáticamente según el contenido
+        const textareas = document.querySelectorAll('textarea');
+        
+        function autoResize() {
+            this.style.height = 'auto'; // Resetear altura
+            this.style.height = (this.scrollHeight) + 'px'; // Ajustar al contenido
+        }
+
+        textareas.forEach(textarea => {
+            textarea.addEventListener('input', autoResize);
+            // Ejecutar una vez al inicio por si hay texto predeterminado
+            autoResize.call(textarea);
+        });
+
+        // Función para descargar como PNG
+        function descargarComoPNG() {
+            const captureArea = document.getElementById('capture-area');
+            const btn = document.getElementById('download-btn');
+            const loadingMsg = document.getElementById('loading-msg');
+            
+            // 1. Ocultar el botón para que no salga en la imagen y mostrar mensaje de carga
+            btn.style.display = 'none';
+            loadingMsg.classList.remove('hidden');
+
+            // 2. Asegurar que todos los textareas tengan la altura exacta de su contenido justo antes de la foto
+            textareas.forEach(ta => {
+                ta.style.height = 'auto';
+                ta.style.height = ta.scrollHeight + 'px';
+                // Cambiar el color del borde temporalmente para que se vea limpio en la imagen
+                ta.style.border = 'none';
+                ta.style.backgroundColor = 'transparent';
+            });
+
+            // Reemplazar inputs por spans temporalmente (mejora la captura en móviles)
+            const nombreInput = document.querySelector('input[type="text"]');
+            const nombreText = nombreInput.value;
+            nombreInput.style.color = '#db6015'; // Color naranja para resaltar en la foto
+
+            // 3. Tomar la captura
+            html2canvas(captureArea, {
+                scale: 2, // Mayor calidad
+                backgroundColor: '#ffffff',
+                useCORS: true, // Permite cargar recursos externos si los hubiera
+                windowWidth: captureArea.scrollWidth,
+                windowHeight: captureArea.scrollHeight
+            }).then(canvas => {
+                // 4. Crear el enlace de descarga
+                const link = document.createElement('a');
+                link.download = 'Tarea_Cultura_Paz_Escolaris.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                // 5. Restaurar estilos y botón
+                textareas.forEach(ta => {
+                    ta.style.border = '';
+                    ta.style.backgroundColor = '';
+                });
+                nombreInput.style.color = '';
+                btn.style.display = 'flex';
+                loadingMsg.classList.add('hidden');
+            }).catch(err => {
+                console.error("Error al generar la imagen: ", err);
+                alert("Hubo un error al generar la imagen. Intenta de nuevo.");
+                btn.style.display = 'flex';
+                loadingMsg.classList.add('hidden');
+            });
+        }
+    </script>
+</body>
+</html>
