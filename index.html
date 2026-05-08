@@ -202,21 +202,40 @@
             btn.style.display = 'none';
             loadingMsg.classList.remove('hidden');
 
-            // 2. Asegurar que todos los textareas tengan la altura exacta de su contenido justo antes de la foto
+            // 2. Reemplazar textareas por divs temporalmente para asegurar el ajuste de texto en la imagen
+            const reemplazos = [];
             textareas.forEach(ta => {
-                ta.style.height = 'auto';
-                ta.style.height = ta.scrollHeight + 'px';
-                // Cambiar el color del borde temporalmente para que se vea limpio en la imagen
-                ta.style.border = 'none';
-                ta.style.backgroundColor = 'transparent';
+                const div = document.createElement('div');
+                div.className = ta.className; // Copiar estilos de Tailwind
+                div.innerText = ta.value || ''; // Mantener el texto con sus saltos de línea
+                
+                // Forzar propiedades para que actúe visualmente igual y envuelva el texto perfectamente
+                div.style.height = Math.max(ta.scrollHeight, 80) + 'px';
+                div.style.whiteSpace = 'pre-wrap';
+                div.style.wordBreak = 'break-word';
+                div.style.border = 'none';
+                div.style.backgroundColor = 'transparent';
+                
+                ta.parentNode.insertBefore(div, ta);
+                ta.style.display = 'none';
+                reemplazos.push({ original: ta, temporal: div });
             });
 
-            // Reemplazar inputs por spans temporalmente (mejora la captura en móviles)
+            // 3. Reemplazar input de nombre por un span para evitar recortes
             const nombreInput = document.querySelector('input[type="text"]');
-            const nombreText = nombreInput.value;
-            nombreInput.style.color = '#db6015'; // Color naranja para resaltar en la foto
+            const nombreSpan = document.createElement('span');
+            nombreSpan.className = nombreInput.className;
+            nombreSpan.innerText = nombreInput.value || '';
+            nombreSpan.style.color = '#db6015'; // Color naranja para resaltar
+            nombreSpan.style.border = 'none';
+            nombreSpan.style.backgroundColor = 'transparent';
+            nombreSpan.style.display = 'inline-block';
+            nombreSpan.style.minWidth = '200px'; 
+            
+            nombreInput.parentNode.insertBefore(nombreSpan, nombreInput);
+            nombreInput.style.display = 'none';
 
-            // 3. Tomar la captura
+            // 4. Tomar la captura
             html2canvas(captureArea, {
                 scale: 2, // Mayor calidad
                 backgroundColor: '#ffffff',
@@ -224,23 +243,35 @@
                 windowWidth: captureArea.scrollWidth,
                 windowHeight: captureArea.scrollHeight
             }).then(canvas => {
-                // 4. Crear el enlace de descarga
+                // 5. Crear el enlace de descarga
                 const link = document.createElement('a');
                 link.download = 'Tarea_Cultura_Paz_Escolaris.png';
                 link.href = canvas.toDataURL('image/png');
                 link.click();
                 
-                // 5. Restaurar estilos y botón
-                textareas.forEach(ta => {
-                    ta.style.border = '';
-                    ta.style.backgroundColor = '';
+                // 6. Restaurar la vista (quitar divs y volver a mostrar textareas e inputs)
+                reemplazos.forEach(item => {
+                    item.original.style.display = '';
+                    item.temporal.remove();
                 });
-                nombreInput.style.color = '';
+                
+                nombreInput.style.display = '';
+                nombreSpan.remove();
+                
                 btn.style.display = 'flex';
                 loadingMsg.classList.add('hidden');
             }).catch(err => {
                 console.error("Error al generar la imagen: ", err);
                 alert("Hubo un error al generar la imagen. Intenta de nuevo.");
+                
+                // Restaurar en caso de error
+                reemplazos.forEach(item => {
+                    if(item.original) item.original.style.display = '';
+                    if(item.temporal) item.temporal.remove();
+                });
+                if(nombreInput) nombreInput.style.display = '';
+                if(nombreSpan) nombreSpan.remove();
+                
                 btn.style.display = 'flex';
                 loadingMsg.classList.add('hidden');
             });
